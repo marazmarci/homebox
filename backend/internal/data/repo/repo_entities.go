@@ -123,15 +123,15 @@ type (
 		Name        string     `json:"name"        validate:"required,min=1,max=255"`
 		Description string     `json:"description" validate:"max=1000"`
 		// Identifications
-		SerialNumber    string `json:"serialNumber"`
-		ModelNumber     string `json:"modelNumber"`
-		Manufacturer    string `json:"manufacturer"`
-		WarrantyDetails string `json:"warrantyDetails"`
+		SerialNumber    string `json:"serialNumber"    validate:"max=255"`
+		ModelNumber     string `json:"modelNumber"     validate:"max=255"`
+		Manufacturer    string `json:"manufacturer"    validate:"max=255"`
+		WarrantyDetails string `json:"warrantyDetails" validate:"max=1000"`
 		PurchaseFrom    string `json:"purchaseFrom"    validate:"max=255"`
 		SoldTo          string `json:"soldTo"          validate:"max=255"`
-		SoldNotes       string `json:"soldNotes"`
+		SoldNotes       string `json:"soldNotes"       validate:"max=1000"`
 		// Extras
-		Notes string `json:"notes"`
+		Notes string `json:"notes" validate:"max=1000"`
 		// Edges
 		TagIDs        []uuid.UUID       `json:"tagIds"`
 		Fields        []EntityFieldData `json:"fields"        validate:"dive"`

@@ -1256,14 +1256,19 @@ export interface EntityUpdate {
    * Otherwise ParentID carries the location. See resolveLocationOverride.
    */
   locationId?: string | null;
+  /** @maxLength 255 */
   manufacturer: string;
+  /** @maxLength 255 */
   modelNumber: string;
   /**
    * @minLength 1
    * @maxLength 255
    */
   name: string;
-  /** Extras */
+  /**
+   * Extras
+   * @maxLength 1000
+   */
   notes: string;
   notifyWarrantyExpiration: boolean;
   parentId?: string | null;
@@ -1273,10 +1278,14 @@ export interface EntityUpdate {
   purchaseFrom: string;
   purchasePrice?: number | null;
   quantity: number;
-  /** Identifications */
+  /**
+   * Identifications
+   * @maxLength 255
+   */
   serialNumber: string;
   /** Sold */
   soldDate: Date | string;
+  /** @maxLength 1000 */
   soldNotes: string;
   soldPrice?: number | null;
   /** @maxLength 255 */
@@ -1284,6 +1293,7 @@ export interface EntityUpdate {
   syncChildEntityLocations: boolean;
   /** Edges */
   tagIds: string[];
+  /** @maxLength 1000 */
   warrantyDetails: string;
   warrantyExpires: Date | string;
 }

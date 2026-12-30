@@ -6840,10 +6840,12 @@ const docTemplate = `{
                     "x-omitempty": true
                 },
                 "manufacturer": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 255
                 },
                 "modelNumber": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 255
                 },
                 "name": {
                     "type": "string",
@@ -6852,7 +6854,8 @@ const docTemplate = `{
                 },
                 "notes": {
                     "description": "Extras",
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 1000
                 },
                 "notifyWarrantyExpiration": {
                     "type": "boolean"
@@ -6880,14 +6883,16 @@ const docTemplate = `{
                 },
                 "serialNumber": {
                     "description": "Identifications",
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 255
                 },
                 "soldDate": {
                     "description": "Sold",
                     "type": "string"
                 },
                 "soldNotes": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 1000
                 },
                 "soldPrice": {
                     "type": "number",
@@ -6909,7 +6914,8 @@ const docTemplate = `{
                     }
                 },
                 "warrantyDetails": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 1000
                 },
                 "warrantyExpires": {
                     "type": "string"

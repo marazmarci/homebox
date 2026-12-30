@@ -40,7 +40,7 @@ func (Entity) Fields() []ent.Field {
 			Optional().
 			MaxLen(100),
 		field.String("notes").
-			MaxLen(1000).
+			MaxRuneLen(1000).
 			Optional(),
 		field.Float("quantity").
 			Default(1),
@@ -56,13 +56,13 @@ func (Entity) Fields() []ent.Field {
 		// ------------------------------------
 		// item identification
 		field.String("serial_number").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Optional(),
 		field.String("model_number").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Optional(),
 		field.String("manufacturer").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Optional(),
 
 		// ------------------------------------
@@ -72,7 +72,7 @@ func (Entity) Fields() []ent.Field {
 		field.Time("warranty_expires").
 			Optional(),
 		field.Text("warranty_details").
-			MaxLen(1000).
+			MaxRuneLen(1000).
 			Optional(),
 		field.Bool("notify_warranty_expiration").
 			Default(false),
@@ -95,7 +95,7 @@ func (Entity) Fields() []ent.Field {
 		field.Float("sold_price").
 			Default(0),
 		field.String("sold_notes").
-			MaxLen(1000).
+			MaxRuneLen(1000).
 			Optional(),
 	}
 }

@@ -4622,8 +4622,10 @@ components:
           nullable: true
         manufacturer:
           type: string
+          maxLength: 255
         modelNumber:
           type: string
+          maxLength: 255
         name:
           type: string
           maxLength: 255
@@ -4631,6 +4633,7 @@ components:
         notes:
           description: Extras
           type: string
+          maxLength: 1000
         notifyWarrantyExpiration:
           type: boolean
         parentId:
@@ -4652,11 +4655,13 @@ components:
         serialNumber:
           description: Identifications
           type: string
+          maxLength: 255
         soldDate:
           description: Sold
           type: string
         soldNotes:
           type: string
+          maxLength: 1000
         soldPrice:
           type: number
           x-omitempty: true
@@ -4673,6 +4678,7 @@ components:
             type: string
         warrantyDetails:
           type: string
+          maxLength: 1000
         warrantyExpires:
           type: string
     repo.ExportOut:

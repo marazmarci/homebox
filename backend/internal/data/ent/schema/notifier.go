@@ -30,7 +30,7 @@ func (Notifier) Mixin() []ent.Mixin {
 func (Notifier) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("name").
-			MaxLen(255).
+			MaxRuneLen(255).
 			NotEmpty(),
 		field.String("url").
 			Sensitive().

@@ -33,7 +33,7 @@ func (FederatedCredential) Mixin() []ent.Mixin {
 func (FederatedCredential) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("name").
-			MaxLen(255).
+			MaxRuneLen(255).
 			NotEmpty(),
 		field.String("issuer").
 			MaxLen(2048).

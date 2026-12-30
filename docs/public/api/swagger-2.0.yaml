@@ -2004,8 +2004,10 @@ definitions:
         x-nullable: true
         x-omitempty: true
       manufacturer:
+        maxLength: 255
         type: string
       modelNumber:
+        maxLength: 255
         type: string
       name:
         maxLength: 255
@@ -2013,6 +2015,7 @@ definitions:
         type: string
       notes:
         description: Extras
+        maxLength: 1000
         type: string
       notifyWarrantyExpiration:
         type: boolean
@@ -2034,11 +2037,13 @@ definitions:
         type: number
       serialNumber:
         description: Identifications
+        maxLength: 255
         type: string
       soldDate:
         description: Sold
         type: string
       soldNotes:
+        maxLength: 1000
         type: string
       soldPrice:
         type: number
@@ -2055,6 +2060,7 @@ definitions:
           type: string
         type: array
       warrantyDetails:
+        maxLength: 1000
         type: string
       warrantyExpires:
         type: string

@@ -26,7 +26,7 @@ func (APIKey) Mixin() []ent.Mixin {
 func (APIKey) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("name").
-			MaxLen(255).
+			MaxRuneLen(255).
 			NotEmpty(),
 		field.Bytes("token").
 			Unique().

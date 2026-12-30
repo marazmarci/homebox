@@ -34,7 +34,7 @@ func (EntityTemplate) Fields() []ent.Field {
 	return []ent.Field{
 		// Notes for the template (instructions, hints, etc.)
 		field.String("notes").
-			MaxLen(1000).
+			MaxRuneLen(1000).
 			Optional(),
 
 		// ------------------------------------
@@ -47,21 +47,21 @@ func (EntityTemplate) Fields() []ent.Field {
 		// ------------------------------------
 		// Default item name/description (templates for item identity)
 		field.String("default_name").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Optional().
 			Comment("Default name template for items (can use placeholders)"),
 		field.Text("default_description").
-			MaxLen(1000).
+			MaxRuneLen(1000).
 			Optional().
 			Comment("Default description for items created from this template"),
 
 		// ------------------------------------
 		// Default item identification
 		field.String("default_manufacturer").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Optional(),
 		field.String("default_model_number").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Optional().
 			Comment("Default model number for items created from this template"),
 
@@ -70,7 +70,7 @@ func (EntityTemplate) Fields() []ent.Field {
 		field.Bool("default_lifetime_warranty").
 			Default(false),
 		field.Text("default_warranty_details").
-			MaxLen(1000).
+			MaxRuneLen(1000).
 			Optional(),
 
 		// ------------------------------------

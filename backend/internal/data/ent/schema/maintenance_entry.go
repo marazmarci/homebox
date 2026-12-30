@@ -26,10 +26,10 @@ func (MaintenanceEntry) Fields() []ent.Field {
 		field.Time("scheduled_date").
 			Optional(),
 		field.String("name").
-			MaxLen(255).
+			MaxRuneLen(255).
 			NotEmpty(),
 		field.String("description").
-			MaxLen(2500).
+			MaxRuneLen(2500).
 			Optional(),
 		field.Float("cost").
 			Default(0.0),

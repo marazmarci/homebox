@@ -25,7 +25,7 @@ func (Group) Mixin() []ent.Mixin {
 func (Group) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("name").
-			MaxLen(255).
+			MaxRuneLen(255).
 			NotEmpty(),
 		field.String("currency").
 			Default("usd"),
