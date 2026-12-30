@@ -63,6 +63,21 @@ func assertSearchFinds(t *testing.T, query string, item EntityOut, want bool) {
 	}
 }
 
+func TestEntitySearch_InchMark(t *testing.T) {
+	one := useSearchableItem(t, `Test 24" monitor`, nil)
+	two := useSearchableItem(t, `Mount for 24" and 27" screens`, nil)
+
+	assertSearchFinds(t, `Test 24" monitor`, one, true)
+	assertSearchFinds(t, `24"`, one, true)
+	assertSearchFinds(t, `27"`, one, false)
+	assertSearchFinds(t, `Mount for 24" and 27" screens`, two, true)
+
+	// Quoted phrases keep working, also while the closing quote is missing.
+	assertSearchFinds(t, `"and 27" screens`, two, true)
+	assertSearchFinds(t, `"for screens"`, two, false)
+	assertSearchFinds(t, `mount "for 24`, two, true)
+}
+
 func TestEntitySearch_UnicodeCaseInsensitive(t *testing.T) {
 	ukrainian := useSearchableItem(t, "Тестовий Запис", nil)
 	greek := useSearchableItem(t, "Υπολογιστής", nil)

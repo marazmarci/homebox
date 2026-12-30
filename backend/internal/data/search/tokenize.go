@@ -13,8 +13,10 @@ const maxTokens = 8
 //
 // Tokens are separated by whitespace. A double-quoted span is kept together
 // as a single token (without the quotes) so users can search for exact
-// phrases, e.g. `red "tool box"` yields ["red", "tool box"]. Duplicate tokens
-// are dropped, and at most maxTokens tokens are returned.
+// phrases, e.g. `red "tool box"` yields ["red", "tool box"]. A quote only opens
+// a phrase at the start of a token; inside or after a word it is an ordinary
+// character, so inch marks work: `24" monitor` yields [`24"`, "monitor"].
+// Duplicate tokens are dropped, and at most maxTokens tokens are returned.
 func Tokenize(query string) []string {
 	var (
 		tokens   []string
@@ -38,11 +40,11 @@ func Tokenize(query string) []string {
 
 	for _, r := range query {
 		switch {
-		case r == '"':
-			if inQuotes {
-				flush()
-			}
-			inQuotes = !inQuotes
+		case r == '"' && inQuotes:
+			flush()
+			inQuotes = false
+		case r == '"' && current.Len() == 0:
+			inQuotes = true
 		case !inQuotes && unicode.IsSpace(r):
 			flush()
 		default:

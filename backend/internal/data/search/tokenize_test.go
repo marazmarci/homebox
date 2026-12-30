@@ -39,6 +39,21 @@ func TestTokenize(t *testing.T) {
 			expected: []string{"red", "tool box"},
 		},
 		{
+			name:     "quote inside a word is an ordinary character",
+			input:    `24" monitor`,
+			expected: []string{`24"`, "monitor"},
+		},
+		{
+			name:     "two inch marks do not form a phrase",
+			input:    `24" and 27" monitor`,
+			expected: []string{`24"`, "and", `27"`, "monitor"},
+		},
+		{
+			name:     "inch mark next to a phrase",
+			input:    `24" "gaming monitor"`,
+			expected: []string{`24"`, "gaming monitor"},
+		},
+		{
 			name:     "empty quotes ignored",
 			input:    `red ""`,
 			expected: []string{"red"},
