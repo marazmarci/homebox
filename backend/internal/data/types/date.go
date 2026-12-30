@@ -2,7 +2,7 @@
 package types
 
 import (
-	"errors"
+	"fmt"
 	"strings"
 	"time"
 )
@@ -123,7 +123,7 @@ func (d *Date) UnmarshalJSON(data []byte) (err error) {
 	}
 
 	if !set {
-		return errors.New("invalid date format")
+		return fmt.Errorf("invalid date %q, expected YYYY-MM-DD", str)
 	}
 
 	// strip the time and timezone information

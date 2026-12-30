@@ -38,7 +38,8 @@ func DecodeBody[T any](r *http.Request) (T, error) {
 
 	err := server.Decode(r, &val)
 	if err != nil {
-		return val, errors.Wrap(err, "body decoding error")
+		// The client sent something we can't read, so this is not a server error.
+		return val, validate.NewRequestError(errors.Wrap(err, "body decoding error"), http.StatusBadRequest)
 	}
 
 	err = validate.Check(val)
